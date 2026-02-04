@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design variables from harry_cv.pen */
+  --bg-page: #0A0A0A;
+  --bg-card: #0F0F0F;
+  --border: #404040;
+  --white-primary: #FAFAFA;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --green-primary: #10B981;
+  --purple-syntax: #8B5CF6;
+  --cyan-info: #06B6D4;
+  --amber-warning: #F59E0B;
+
+  /* Spacing variables */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 40px;
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+
+  /* Font family utilities */
+  .font-jetbrains {
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  }
+
+  .font-ibm {
+    font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+  }
+}

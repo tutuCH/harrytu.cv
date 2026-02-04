@@ -1,0 +1,29 @@
+{
+  "name": "portfolio-api",
+  "version": "1.0.0",
+  "description": "AWS Lambda functions for portfolio API",
+  "main": "dist/handlers/portfolio-api.js",
+  "scripts": {
+    "build": "tsc",
+    "seed": "ts-node scripts/seed-data.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "dynamodb",
+    "portfolio"
+  ],
+  "author": "Harry Tu",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.698.0",
+    "@aws-sdk/lib-dynamodb": "^3.698.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^22.10.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

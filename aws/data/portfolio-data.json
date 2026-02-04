@@ -1,0 +1,203 @@
+{
+  "profile": {
+    "entityType": "PROFILE",
+    "itemId": "main",
+    "data": {
+      "name": "Harry Tu",
+      "title": "Full-Stack Software Engineer",
+      "bio": [
+        "Full Stack Engineer with 5+ years of experience building enterprise-grade React & TypeScript applications, complemented by Python-based AI and data pipelines.",
+        "Holds GCP Professional Machine Learning Engineer certification, demonstrating strong ML & MLOps fundamentals. Specialized in real-time systems, AI-powered contact centers, and cloud-native architectures on GCP and AWS.",
+        "Currently based in Richmond Hill, ON, building scalable enterprise systems and conversational AI platforms."
+      ],
+      "email": "tuchenhsien@gmail.com",
+      "github": "https://github.com/tutuCH",
+      "linkedin": "https://linkedin.com/in/harry-tu-6a0080175",
+      "location": "Richmond Hill, ON",
+      "availability": "online • available for full-stack roles"
+    }
+  },
+  "experiences": [
+    {
+      "entityType": "EXPERIENCE",
+      "itemId": "2023-08-connex",
+      "data": {
+        "company": "Connex Telecommunications Inc.",
+        "location": "Toronto, ON",
+        "role": "Intermediate Developer",
+        "period": "Aug 2023 – Present",
+        "startDate": "2023-08-01",
+        "bullets": [
+          "Built AI-powered contact center platforms using Google CCAI and Vertex AI on GCP, processing 10k–12k calls/month",
+          "Developed React + TypeScript applications with WebSockets used by 1,000+ monthly users",
+          "Implemented Python-based ML pipelines supporting bi-weekly model iteration and <24h insights latency",
+          "Tuned topic and intent models across 500+ topics, improving intent precision by ~10%",
+          "Engineered AI-driven IVR using Nuance Mix, increasing call containment by 30% for Rogers and CIBC",
+          "Re-architected AWS-hosted portal with CI/CD pipelines reducing deployment time by 90%"
+        ],
+        "order": 1
+      }
+    },
+    {
+      "entityType": "EXPERIENCE",
+      "itemId": "2021-06-gientech",
+      "data": {
+        "company": "GienTech",
+        "location": "Hong Kong",
+        "role": "Software Developer",
+        "period": "Jun 2021 – Oct 2022",
+        "startDate": "2021-06-01",
+        "bullets": [
+          "Delivered multi-tenant CX/insurance servicing platform for 5,000+ agents (Angular + Node)",
+          "Improved system performance with queries 50% faster through optimization",
+          "Completed 10+ agile cycles with 100% on-time delivery"
+        ],
+        "order": 2
+      }
+    },
+    {
+      "entityType": "EXPERIENCE",
+      "itemId": "2020-06-aigniter",
+      "data": {
+        "company": "Aigniter Holdings",
+        "location": "Hong Kong",
+        "role": "Software Engineer Intern",
+        "period": "Jun 2020 – Jun 2021",
+        "startDate": "2020-06-01",
+        "bullets": [
+          "Built real-time dashboards and CX tools for 10,000+ merchants",
+          "Developed core platform features (Vue + Express) enhancing customer experience"
+        ],
+        "order": 3
+      }
+    }
+  ],
+  "techStack": [
+    {
+      "entityType": "TECHSTACK",
+      "itemId": "backend",
+      "data": {
+        "category": "Backend",
+        "technologies": [
+          "Node.js, Express, NestJS",
+          "GraphQL, Flask, Microservices",
+          "REST APIs, Event-driven services"
+        ],
+        "order": 1
+      }
+    },
+    {
+      "entityType": "TECHSTACK",
+      "itemId": "frontend",
+      "data": {
+        "category": "Frontend",
+        "technologies": [
+          "React, Angular, Vue",
+          "TypeScript, WebSockets",
+          "Real-time UI, Responsive design"
+        ],
+        "order": 2
+      }
+    },
+    {
+      "entityType": "TECHSTACK",
+      "itemId": "ai-cx",
+      "data": {
+        "category": "AI & CX",
+        "technologies": [
+          "Google CCAI, Nuance Mix",
+          "Vertex AI, Conversational insights",
+          "Topic Model Tuning"
+        ],
+        "order": 3
+      }
+    },
+    {
+      "entityType": "TECHSTACK",
+      "itemId": "cloud-infra",
+      "data": {
+        "category": "Cloud & Infrastructure",
+        "technologies": [
+          "GCP (Pub/Sub, Cloud Functions, BigQuery)",
+          "AWS (Lambda, DynamoDB, CI/CD)",
+          "Docker, Terraform"
+        ],
+        "order": 4
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "entityType": "CERTIFICATION",
+      "itemId": "gcp-ml-engineer",
+      "data": {
+        "name": "Google Professional Machine Learning Engineer",
+        "issuer": "Google Cloud",
+        "date": "2023",
+        "description": "Validates expertise in designing, building, and deploying ML solutions",
+        "order": 1
+      }
+    },
+    {
+      "entityType": "CERTIFICATION",
+      "itemId": "gcp-cloud-architect",
+      "data": {
+        "name": "Google Professional Cloud Architect",
+        "issuer": "Google Cloud",
+        "date": "2023",
+        "description": "Advanced skills in designing scalable, reliable cloud architectures",
+        "order": 2
+      }
+    },
+    {
+      "entityType": "CERTIFICATION",
+      "itemId": "aws-solutions-architect",
+      "data": {
+        "name": "AWS Solutions Architect – Associate",
+        "issuer": "Amazon Web Services",
+        "date": "2023",
+        "description": "Demonstrates broad proficiency in AWS technologies",
+        "order": 3
+      }
+    }
+  ],
+  "projects": [
+    {
+      "entityType": "PROJECT",
+      "itemId": "ai-contact-center",
+      "data": {
+        "name": "AI-Powered Contact Center Platform",
+        "description": "Enterprise AI contact center platform processing 10k–12k calls/month with real-time conversational AI, transcription, and analytics",
+        "longDescription": [
+          "Enterprise clients need real-time conversational AI, transcription, intent detection, QA scoring, and routing at scale—processing thousands of calls per month with minimal latency and high accuracy.",
+          "Built and operated AI-powered contact center platforms using Google CCAI and Vertex AI on GCP, processing 10k–12k calls/month. Developed React + TypeScript front-end applications with WebSockets used by 1,000+ monthly users for real-time chat, agent tools, and CX analytics."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Google CCAI",
+          "Vertex AI",
+          "GCP",
+          "Python",
+          "Pub/Sub",
+          "Cloud Functions",
+          "BigQuery",
+          "Nuance Mix",
+          "Five9",
+          "Genesys",
+          "ServiceNow"
+        ],
+        "highlights": [
+          "GCP infrastructure (Pub/Sub, Cloud Functions, BigQuery)",
+          "Python-based data and ML pipelines for transcript processing",
+          "Topic modeling across 500+ topics with ~10% precision improvement",
+          "Integration with Five9, Genesys, and ServiceNow",
+          "AI-driven IVR with Nuance Mix (30% call containment increase)"
+        ],
+        "impact": "10k–12k calls/month • 1,000+ active users • <24h insights latency • Enterprise clients: Rogers, CIBC",
+        "featured": true,
+        "order": 1
+      }
+    }
+  ]
+}

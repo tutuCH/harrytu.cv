@@ -1,0 +1,151 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Portfolio API - Serverless backend for Harry Tu's portfolio
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 256
+    Runtime: nodejs20.x
+    Architectures:
+      - arm64
+    Environment:
+      Variables:
+        DYNAMODB_TABLE: !Ref PortfolioTable
+        NODE_ENV: production
+
+Resources:
+  # DynamoDB Table
+  PortfolioTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: portfolio-data
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: entityType
+          AttributeType: S
+        - AttributeName: itemId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: entityType
+          KeyType: HASH
+        - AttributeName: itemId
+          KeyType: RANGE
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      Tags:
+        - Key: Project
+          Value: portfolio-api
+        - Key: Environment
+          Value: production
+
+  # Lambda Function
+  PortfolioApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: portfolio-api
+      CodeUri: dist/
+      Handler: handlers/portfolio-api.handler
+      Description: Portfolio API handler for fetching profile, experience, tech stack, certifications, and projects
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref PortfolioTable
+      Events:
+        GetProfile:
+          Type: HttpApi
+          Properties:
+            Path: /api/profile
+            Method: GET
+            ApiId: !Ref PortfolioHttpApi
+        GetExperience:
+          Type: HttpApi
+          Properties:
+            Path: /api/experience
+            Method: GET
+            ApiId: !Ref PortfolioHttpApi
+        GetTechStack:
+          Type: HttpApi
+          Properties:
+            Path: /api/techstack
+            Method: GET
+            ApiId: !Ref PortfolioHttpApi
+        GetCertifications:
+          Type: HttpApi
+          Properties:
+            Path: /api/certifications
+            Method: GET
+            ApiId: !Ref PortfolioHttpApi
+        GetProjects:
+          Type: HttpApi
+          Properties:
+            Path: /api/projects
+            Method: GET
+            ApiId: !Ref PortfolioHttpApi
+      Tags:
+        Project: portfolio-api
+        Environment: production
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2022
+        EntryPoints:
+          - handlers/portfolio-api.ts
+        External:
+          - '@aws-sdk/client-dynamodb'
+          - '@aws-sdk/lib-dynamodb'
+
+  # HTTP API Gateway
+  PortfolioHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: Prod
+      CorsConfiguration:
+        AllowOrigins:
+          - 'http://localhost:3000'
+          - 'https://harrytu.cv'
+        AllowHeaders:
+          - 'Content-Type'
+          - 'Authorization'
+          - 'X-Requested-With'
+        AllowMethods:
+          - GET
+          - OPTIONS
+        MaxAge: 600
+      Tags:
+        Project: portfolio-api
+        Environment: production
+
+  # CloudWatch Log Group
+  PortfolioApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${PortfolioApiFunction}'
+      RetentionInDays: 14
+
+Outputs:
+  ApiEndpoint:
+    Description: HTTP API Gateway endpoint URL
+    Value: !Sub 'https://${PortfolioHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+    Export:
+      Name: PortfolioApiEndpoint
+
+  FunctionArn:
+    Description: Portfolio API Lambda Function ARN
+    Value: !GetAtt PortfolioApiFunction.Arn
+    Export:
+      Name: PortfolioApiFunctionArn
+
+  TableName:
+    Description: DynamoDB table name
+    Value: !Ref PortfolioTable
+    Export:
+      Name: PortfolioTableName
+
+  TableArn:
+    Description: DynamoDB table ARN
+    Value: !GetAtt PortfolioTable.Arn
+    Export:
+      Name: PortfolioTableArn
